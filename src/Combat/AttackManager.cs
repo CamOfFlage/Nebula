@@ -11,6 +11,7 @@ namespace Nebula.Combat;
 /// For enemies this is almost always a full turn of attacks.
 /// For the player it is each attack in a combo
 /// </remarks>
+[Obsolete]
 public class AttackManager
 {
     private EvaTrack[] EvaTracks { get; }

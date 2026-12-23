@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 
 namespace Nebula.ResourceManager;
+[Obsolete]
 
 public static class ResourceFetcher
 {
