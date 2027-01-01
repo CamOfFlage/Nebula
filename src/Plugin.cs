@@ -34,6 +34,7 @@ namespace Nebula
             
             GlobalCombatTemplatePatchHandler.instance = new GlobalCombatTemplatePatchHandler();
             ProjectilePatchHandler.Instance = new ProjectilePatchHandler();
+            CustomFighterComponentPatchHandler.Instance = new CustomFighterComponentPatchHandler();
 
             IL2CPPChainloader.Instance.PluginLoad += NebulaModsManager.OnNewPluginLoad;
             NebulaGameEvents.BootStarted += NebulaModsManager.BootStart;
