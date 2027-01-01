@@ -69,7 +69,6 @@ public class FighterManager
                 return componentType;
             }
         }
-
         return null;
     }
 }

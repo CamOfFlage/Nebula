@@ -1,4 +1,7 @@
-﻿using UnityEngine;
+﻿using Noname;
+using Noname.Worldless.Combat;
+using Noname.Worldless.Navigation;
+using UnityEngine;
 
 namespace Nebula;
 
@@ -13,7 +16,8 @@ public static class GameInfo
     /// <remarks>
     /// This is showing the core boot sequence, not the game specific boot sequence. It changes upon the title cards ending, not the main loading screen.
     /// </remarks>
-    public static bool IsBooted { get; set; } = false;
+    public static bool IsBooted { get; internal set; } = false;
+    public static bool NebulaLoaded { get; internal set; } = false;
     /// <summary>
     /// The base <see cref="BootChecker"/> for Nebula
     /// </summary>
@@ -23,19 +27,26 @@ public static class GameInfo
     internal static BootChecker? BootChecker;
     internal static NebulaGameManager GameManager { get; set; }
     /// <summary>
-    /// The base CombatSystem game object
+    /// The base CombatSystem
     /// </summary>
     /// <remarks>
     /// May not be loaded immediately 
     /// </remarks>
-    public static GameObject? CombatSystem { get; set; }
+    public static CombatSystem? CombatSystem { get; internal set; }
     /// <summary>
-    /// The base NavigationSystem game object
+    /// The base NavigationSystem
     /// </summary>
     /// <remarks>
     /// May not be loaded immediately 
     /// </remarks>
-    public static GameObject? NavigationSystem { get; set; }
+    public static NavigationSystem? NavigationSystem { get; internal set; }
+    /// <summary>
+    /// The base MainSystem
+    /// </summary>
+    /// <remarks>
+    /// May not be loaded immediately 
+    /// </remarks>
+    public static MainSystem? MainSystem { get; internal set; }
     
     /// <summary>
     /// Contains the keys for all the attack warnings in the game

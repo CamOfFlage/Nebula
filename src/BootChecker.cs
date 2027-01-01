@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
 using Nebula.Combat;
+using Noname.Worldless.Combat;
+using Noname.Worldless.Navigation;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -13,6 +15,7 @@ public class BootChecker : MonoBehaviour
     public BootChecker(IntPtr intPtr) : base(intPtr) { }
 
     private bool _hasStartedBootScene = false;
+    
     private void Update()
     {
         if (!_hasStartedBootScene && SceneManager.GetActiveScene().name == "Boot")
@@ -22,23 +25,10 @@ public class BootChecker : MonoBehaviour
         }
         if (SceneManager.GetActiveScene().name != "Boot" && !GameInfo.IsBooted && _hasStartedBootScene)
         {
-            Plugin.logger.LogMessage("Boot finished");
             GameInfo.IsBooted = true;
-            Harmony harmony = new Harmony(PluginInfo.PLUGIN_GUID);
-            harmony.PatchAll();
-            Plugin.logger.LogMessage("Harmony Patched");
-            try
-            {
-                GameInfo.CombatSystem = GameObject.Find("CombatSystem(Clone)");
-                CombatSystemPatchHandler.Instance.PatchCombat();
-                GameInfo.NavigationSystem = GameObject.Find("NavigationSystem(Clone)");
-            }
-            catch (Exception e)
-            {
-                Plugin.logger.LogError("Encountered errors whilst patching the combatSystem, this will likely impact gameplay. Some, or all, mods may not work");
-                Plugin.logger.LogError($"Error: {e}");
-            }
-
+            NebulaGameEvents.InvokeBootStarted();
+            Plugin.logger.LogMessage("Boot finished");
+            //NebulaGameEvents.InvokeBaseGameBootFinished();
             Destroy(this);
         }
     }
