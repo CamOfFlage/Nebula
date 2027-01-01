@@ -81,7 +81,7 @@ public class EvaAnimationManager //Keeps track of all eva management for a speci
         GetOrAddNebulaTrack().clips.Add(clip);
     }
     
-    private EvaTrack GetOrAddNebulaTrack() //TODO: Optimise this to save the value instead of refinding it each time
+    internal EvaTrack GetOrAddNebulaTrack() //TODO: Optimise this to save the value instead of refinding it each time
     {
         foreach (EvaTrack evaTrack in AnimationTracks[0].tracks)
         {
@@ -110,5 +110,23 @@ public class EvaAnimationManager //Keeps track of all eva management for a speci
             }
         }
         return tracks;
+    }
+
+    public bool Contains(EvaClip clip)
+    {
+        foreach (AnimationTracks animationTracks in _animationTracks)
+        {
+            foreach (EvaTrack evaTrack in animationTracks.tracks)
+            {
+                foreach (EvaClip evaClip in evaTrack.clips)
+                {
+                    if (evaClip.name == clip.name)
+                    {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
     }
 }

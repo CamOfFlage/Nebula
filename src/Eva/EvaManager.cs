@@ -78,7 +78,18 @@ public class EvaManager
 
     public void Add(EvaClip clip, string animationName)
     {
-        
+        EvaAnimationManager animationManager = _animationManagers[animationName];
+        animationManager.AddClip(clip);
+        foreach (Il2CppSystem.Collections.Generic.KeyValuePair<AnimationClip,
+                         Il2CppSystem.Collections.Generic.List<EvaTrack>>
+                     kvp in EvaListener._tracksByAnim)
+        {
+            if (kvp.Key.name == animationName)
+            {
+                kvp.Value.Add(animationManager.GetOrAddNebulaTrack());
+            }
+        }
+        //TODO: Sync the adding
     }
 
     public void Remove(EvaClip clip)
@@ -86,6 +97,7 @@ public class EvaManager
         if (_clipLocations.TryGetValue(clip, out EvaLocation loc))
         {
             loc.EvaTrack.clips.Remove(clip);
+            //TODO: Sync the removal
         } 
         else 
         {
