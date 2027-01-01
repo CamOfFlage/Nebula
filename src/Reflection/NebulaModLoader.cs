@@ -36,7 +36,7 @@ internal class NebulaModLoader
         HashSet<Type> usingNebulaReflection = (
             from type in Assembly.GetTypes()
             where NebulaReflectionTypes.reflectionTypes.Any(type.IsSubclassOf)
-            where !Attribute.IsDefined(type.Assembly, typeof(DisabledAttribute))
+            where !Attribute.IsDefined(type, typeof(DisabledAttribute))
             select type).ToHashSet();
 
         if (usingNebulaReflection.Any())
